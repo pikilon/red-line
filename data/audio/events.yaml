@@ -738,6 +738,37 @@ events:
     volume: 50
     type: [world, shrouded, everyone]
 
+  # Flight loops for drones, missiles and jets (one per sound class).
+  move.loop.air.rotor:
+    sounds: [synth:engine]
+    control: [loop]
+    priority: low
+    limit: 4
+    minDistance: 6
+    maxDistance: 60
+    volume: 55
+    type: [world, shrouded, everyone]
+
+  move.loop.air.piston:
+    sounds: [synth:engine]
+    control: [loop]
+    priority: low
+    limit: 3
+    minDistance: 10
+    maxDistance: 90
+    volume: 60
+    type: [world, shrouded, everyone]
+
+  move.loop.air.jet:
+    sounds: [synth:engine]
+    control: [loop]
+    priority: low
+    limit: 3
+    minDistance: 14
+    maxDistance: 110
+    volume: 65
+    type: [world, shrouded, everyone]
+
   move.turret:
     sounds: [synth:construction]
     control: [loop]

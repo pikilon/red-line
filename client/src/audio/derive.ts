@@ -95,6 +95,20 @@ function resolveExplosionEvent(weaponIdx: number): string | null {
   return null;
 }
 
+/** Flight loop event per flying unit type (sound class, not balance data). */
+const FLIGHT_LOOP_BY_TYPE: Readonly<Record<string, string>> = {
+  "ua-baba-yaga": "move.loop.air.rotor",
+  "ua-fpv": "move.loop.air.rotor",
+  "ua-sting": "move.loop.air.rotor",
+  "ru-geran-2": "move.loop.air.piston",
+  "ru-orlan": "move.loop.air.piston",
+  "ru-molniya": "move.loop.air.piston",
+  "ru-geran-3": "move.loop.air.jet",
+  "ua-flamingo": "move.loop.air.jet",
+  "ua-storm-shadow": "move.loop.air.jet",
+  "ru-su-34": "move.loop.air.jet",
+};
+
 function locomotorKindOf(typeIdx: number): "foot" | "wheels" | "tracks" | null {
   const t = RULES.types[typeIdx];
   if (!t || t.locomotor < 0) return null;
@@ -428,6 +442,26 @@ export function deriveSnapshotAudio(
       ) {
         unitLoops.push({ ...base, eventId: "move.turret" });
       }
+    }
+
+    // Flyers (drones, missiles, jets) loop a flight sound for as long as they
+    // are airborne: rotor buzz, piston moped drone or jet whine by unit.
+    const flightEvent = FLIGHT_LOOP_BY_TYPE[def.id];
+    if (
+      flightEvent &&
+      def.category === "unit" &&
+      !hasFlag(entity, ENTITY_FLAGS.ghost)
+    ) {
+      unitLoops.push({
+        entityId: entity.id,
+        tileX: entity.x,
+        tileY: entity.y,
+        screenX,
+        onScreen,
+        tileVisible,
+        relation: rel,
+        eventId: flightEvent,
+      });
     }
 
     if (!isFirstSnapshot && !prevEntity) {

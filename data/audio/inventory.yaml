@@ -592,6 +592,45 @@ entries:
     prompt: field recording of a main battle tank driving past on gravel, steel tracks clanking and squeaking, track links rattling, heavy diesel engine rumble
     tags:
       - tracks
+  move.loop.air.rotor:
+    category: move
+    kind: sfx
+    original: true
+    target: audio/sfx/move.loop.air.rotor_<n>.webm
+    variants: 2
+    seconds: 12
+    loop: true
+    status: draft
+    prompt: small quadcopter drone flying steadily, high pitched electric motor buzz with four propellers whining, slight wobble, seamless loop
+    tags:
+      - drone
+      - air
+  move.loop.air.piston:
+    category: move
+    kind: sfx
+    original: true
+    target: audio/sfx/move.loop.air.piston_<n>.webm
+    variants: 2
+    seconds: 12
+    loop: true
+    status: draft
+    prompt: Shahed kamikaze drone flying at constant speed far overhead, small two stroke motorcycle engine buzzing and rasping like a dirt bike, steady pitch and constant volume
+    tags:
+      - drone
+      - air
+  move.loop.air.jet:
+    category: move
+    kind: sfx
+    original: true
+    target: audio/sfx/move.loop.air.jet_<n>.webm
+    variants: 1
+    seconds: 12
+    loop: true
+    status: draft
+    prompt: jet engine of a cruise missile in steady cruise flight, continuous turbine whine and roaring exhaust, constant pitch and constant volume, no doppler
+    tags:
+      - jet
+      - air
   move.loop.wheels:
     category: move
     kind: sfx
