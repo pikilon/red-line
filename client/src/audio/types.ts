@@ -146,10 +146,13 @@ export type PlayerRelation = "self" | "ally" | "enemy" | "neutral";
 /** One under-construction building the mixer should keep a site loop for. */
 /** A positional sample loop on a unit (tracks, wheels, turret servos). */
 export interface UnitLoopState extends ConstructionLoopState {
-  eventId: "move.loop.tracks" | "move.loop.wheels" | "move.turret";
+  /** `move.loop.tracks`, `move.turret`, a flight loop or a per-unit `move.loop.<id>`. */
+  eventId: string;
 }
 
 export interface ConstructionLoopState {
+  /** Size-based volume multiplier of the source (default 1): small vehicles are quieter. */
+  loudness?: number;
   entityId: number;
   tileX: number;
   tileY: number;
@@ -161,6 +164,8 @@ export interface ConstructionLoopState {
 
 export interface AudioPlayRequest {
   eventId: string;
+  /** Size-based volume multiplier of the source (default 1): small vehicles are quieter. */
+  loudness?: number;
   entityId?: number;
   ownerPlayer?: number;
   relation?: PlayerRelation;

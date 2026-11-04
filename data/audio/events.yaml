@@ -738,6 +738,40 @@ events:
     volume: 50
     type: [world, shrouded, everyone]
 
+  # Ratel-S: a radio-controlled toy-sized ground robot, not a tank. A unit with
+  # `move.loop.<id>`, `move.<id>.start` or `move.stop.<id>` skips the tank sounds.
+  move.loop.ua-ratel:
+    sounds: [synth:engine]
+    control: [loop]
+    priority: lowest
+    limit: 3
+    minDistance: 4
+    maxDistance: 35
+    volume: 45
+    type: [world, shrouded, everyone]
+
+  move.ua-ratel.start:
+    sounds: [synth:engine]
+    volume: 45
+    pitchShift: [-3, 3]
+    priority: lowest
+    control: [random]
+    limit: 3
+    type: [world, shrouded, everyone]
+    minDistance: 3
+    maxDistance: 25
+
+  move.stop.ua-ratel:
+    sounds: [synth:engine]
+    volume: 40
+    pitchShift: [-3, 3]
+    priority: lowest
+    control: [random]
+    limit: 3
+    type: [world, shrouded, everyone]
+    minDistance: 3
+    maxDistance: 25
+
   # Flight loops for drones, missiles and jets (one per sound class).
   move.loop.air.rotor:
     sounds: [synth:engine]

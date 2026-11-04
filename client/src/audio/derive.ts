@@ -95,6 +95,33 @@ function resolveExplosionEvent(weaponIdx: number): string | null {
   return null;
 }
 
+/** Size anchors (hit points -> volume), owner 2026-11-04: never above 1. */
+const SIZE_LOUDNESS: readonly (readonly [number, number])[] = [
+  [200, 0.5], // small robots
+  [500, 0.8], // infantry fighting vehicles
+  [850, 1], // main battle tanks and bigger
+];
+
+/**
+ * Movement sounds scale with the vehicle's size (hit points as the proxy),
+ * interpolated between the anchors and held flat outside them.
+ */
+function sizeLoudness(hp: number): number {
+  const first = SIZE_LOUDNESS[0];
+  const last = SIZE_LOUDNESS[SIZE_LOUDNESS.length - 1];
+  if (!first || !last) return 1;
+  if (hp <= first[0]) return first[1];
+  if (hp >= last[0]) return last[1];
+  for (let i = 1; i < SIZE_LOUDNESS.length; i++) {
+    const lo = SIZE_LOUDNESS[i - 1];
+    const hi = SIZE_LOUDNESS[i];
+    if (lo && hi && hp <= hi[0]) {
+      return lo[1] + ((hi[1] - lo[1]) * (hp - lo[0])) / (hi[0] - lo[0]);
+    }
+  }
+  return last[1];
+}
+
 /** Flight loop event per flying unit type (sound class, not balance data). */
 const FLIGHT_LOOP_BY_TYPE: Readonly<Record<string, string>> = {
   "ua-baba-yaga": "move.loop.air.rotor",
@@ -423,11 +450,20 @@ export function deriveSnapshotAudio(
         onScreen,
         tileVisible,
         relation: rel,
+        loudness: sizeLoudness(def.hp),
       };
       if (hasFlag(entity, ENTITY_FLAGS.moving)) {
+        // A unit with its own `move.loop.<id>` (small robots) skips the tank loop
+        // and its size scaling: its sound is already made for its size.
+        const ownLoop = `move.loop.${def.id}`;
         unitLoops.push({
           ...base,
-          eventId: loco === "tracks" ? "move.loop.tracks" : "move.loop.wheels",
+          loudness: catalog.events[ownLoop] ? 1 : base.loudness,
+          eventId: catalog.events[ownLoop]
+            ? ownLoop
+            : loco === "tracks"
+              ? "move.loop.tracks"
+              : "move.loop.wheels",
         });
       }
       if (
@@ -444,13 +480,16 @@ export function deriveSnapshotAudio(
       }
     }
 
-    // Flyers (drones, missiles, jets) loop a flight sound for as long as they
-    // are airborne: rotor buzz, piston moped drone or jet whine by unit.
+    // Flyers (drones, missiles, jets) loop a flight sound only while airborne
+    // (a parked drone or a missile on its rail is silent): rotor buzz, piston
+    // moped drone or jet whine by unit.
     const flightEvent = FLIGHT_LOOP_BY_TYPE[def.id];
     if (
       flightEvent &&
       def.category === "unit" &&
-      !hasFlag(entity, ENTITY_FLAGS.ghost)
+      hasFlag(entity, ENTITY_FLAGS.airborne) &&
+      !hasFlag(entity, ENTITY_FLAGS.ghost) &&
+      !hasFlag(entity, ENTITY_FLAGS.inside)
     ) {
       unitLoops.push({
         entityId: entity.id,
@@ -544,6 +583,9 @@ export function deriveSnapshotAudio(
         requests.push({
           request: {
             eventId: startEvent,
+            loudness: catalog.events[`move.${def.id}.start`]
+              ? 1
+              : sizeLoudness(def.hp),
             entityId: entity.id,
             ownerPlayer: entity.owner,
             relation: rel,
@@ -567,8 +609,14 @@ export function deriveSnapshotAudio(
       ) {
         requests.push({
           request: {
-            eventId:
-              stopLoco === "tracks" ? "move.stop.tracks" : "move.stop.wheels",
+            eventId: catalog.events[`move.stop.${def.id}`]
+              ? `move.stop.${def.id}`
+              : stopLoco === "tracks"
+                ? "move.stop.tracks"
+                : "move.stop.wheels",
+            loudness: catalog.events[`move.stop.${def.id}`]
+              ? 1
+              : sizeLoudness(def.hp),
             entityId: entity.id,
             ownerPlayer: entity.owner,
             relation: rel,

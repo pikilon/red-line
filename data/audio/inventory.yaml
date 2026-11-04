@@ -592,6 +592,45 @@ entries:
     prompt: field recording of a main battle tank driving past on gravel, steel tracks clanking and squeaking, track links rattling, heavy diesel engine rumble
     tags:
       - tracks
+  move.loop.ua-ratel:
+    category: move
+    kind: sfx
+    original: true
+    target: audio/sfx/move.loop.ua-ratel_<n>.webm
+    variants: 1
+    seconds: 12
+    loop: true
+    status: draft
+    prompt: large hobby radio controlled car driving fast on tarmac, high pitched brushless electric motor whine, small rubber tires hissing on the road, steady pitch and constant volume
+    tags:
+      - robot
+      - ground
+  move.ua-ratel.start:
+    category: move
+    kind: sfx
+    original: true
+    target: audio/sfx/move.ua-ratel.start_<n>.webm
+    variants: 1
+    seconds: 1.5
+    loop: false
+    status: draft
+    prompt: large hobby radio controlled car accelerating from standstill, high pitched electric motor whine rising quickly, tires scrabbling on tarmac
+    tags:
+      - robot
+      - ground
+  move.stop.ua-ratel:
+    category: move
+    kind: sfx
+    original: true
+    target: audio/sfx/move.stop.ua-ratel_<n>.webm
+    variants: 1
+    seconds: 1.5
+    loop: false
+    status: draft
+    prompt: large hobby radio controlled car braking to a stop, high pitched electric motor whine dropping quickly, tires skidding briefly on tarmac
+    tags:
+      - robot
+      - ground
   move.loop.air.rotor:
     category: move
     kind: sfx

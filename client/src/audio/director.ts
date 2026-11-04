@@ -230,7 +230,7 @@ export class AudioDirector {
     }
 
     // Effective volume calculation (`MilesAudioManager::getEffectiveVolume`)
-    const baseVolume = (def.volume ?? 100) / 100;
+    const baseVolume = ((def.volume ?? 100) / 100) * (request.loudness ?? 1);
     const volShift = sampleVolumeShift(def.volumeShift ?? 0, this.rng);
     let effectiveVolume = baseVolume * volShift;
 

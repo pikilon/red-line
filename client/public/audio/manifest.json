@@ -240,6 +240,7 @@
       "/audio/sfx/move.loop.air.rotor_2.webm"
     ],
     "move.loop.tracks": ["/audio/sfx/move.loop.tracks_1.webm"],
+    "move.loop.ua-ratel": ["/audio/sfx/move.loop.ua-ratel_1.webm"],
     "move.loop.wheels": ["/audio/sfx/move.loop.wheels_1.webm"],
     "move.ru-bmp-2.start": [
       "/audio/sfx/move.ru-bmp-2.start_1.webm",
@@ -281,6 +282,7 @@
       "/audio/sfx/move.stop.tracks_2.webm",
       "/audio/sfx/move.stop.tracks_3.webm"
     ],
+    "move.stop.ua-ratel": ["/audio/sfx/move.stop.ua-ratel_1.webm"],
     "move.stop.wheels": [
       "/audio/sfx/move.stop.wheels_1.webm",
       "/audio/sfx/move.stop.wheels_2.webm",
@@ -325,6 +327,7 @@
       "/audio/sfx/move.ua-leopard-2a4.start_3.webm",
       "/audio/sfx/move.ua-leopard-2a4.start_4.webm"
     ],
+    "move.ua-ratel.start": ["/audio/sfx/move.ua-ratel.start_1.webm"],
     "move.ua-supply-truck.start": [
       "/audio/sfx/move.ua-supply-truck.start_1.webm",
       "/audio/sfx/move.ua-supply-truck.start_2.webm",
