@@ -422,6 +422,9 @@ export class AudioMixer {
     for (const eventId of [
       "move.loop.tracks",
       "move.loop.wheels",
+      "move.loop.air.rotor",
+      "move.loop.air.piston",
+      "move.loop.air.jet",
       "move.turret",
     ] as const) {
       this.syncLoopGroup(
