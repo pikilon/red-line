@@ -435,11 +435,18 @@ export class AudioMixer {
 
   /** Same reconcile for unit loops (tracks, wheels, turret servos), per event. */
   syncUnitLoops(loops: readonly UnitLoopState[]): void {
-    for (const eventId of [
+    // Fixed ids keep their groups reconciled (stopped) when nobody uses them;
+    // per-unit loops (`move.loop.<unit>`) join as they appear.
+    const eventIds = new Set<string>([
       "move.loop.tracks",
       "move.loop.wheels",
+      "move.loop.air.rotor",
+      "move.loop.air.piston",
+      "move.loop.air.jet",
       "move.turret",
-    ] as const) {
+    ]);
+    for (const loop of loops) eventIds.add(loop.eventId);
+    for (const eventId of eventIds) {
       this.syncLoopGroup(
         `${eventId}:`,
         eventId,
@@ -497,6 +504,7 @@ export class AudioMixer {
       const key = `${prefix}${loop.entityId}`;
       const volume =
         ((def.volume ?? 100) / 100) *
+        (loop.loudness ?? 1) *
         distanceAttenuation(dist, minDistance, maxDistance) *
         zoom;
       const pan = screenStereoPan(loop.screenX);

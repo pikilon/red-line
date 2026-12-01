@@ -265,6 +265,12 @@ move.tracked: NoSound
 move.tracks: NoSound
 move.stop.tracks: NoSound
 move.stop.wheels: NoSound
+move.stop.ua-ratel: NoSound
+move.ua-ratel.start: NoSound
+move.loop.ua-ratel: NoSound
+move.loop.air.rotor: NoSound
+move.loop.air.piston: NoSound
+move.loop.air.jet: NoSound
 
 move.ua-kozak-scout.start: HumveeMoveStart
 move.ua-bradley.start: PaladinTankMoveStart
