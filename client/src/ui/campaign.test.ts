@@ -71,7 +71,7 @@ describe("campaigns (spec 48)", () => {
           client: { controlled: number };
         };
         const player = file.client.controlled;
-        expect(player).toBe(campaign.faction === "ukraine" ? 0 : 1);
+        expect([0, 1]).toContain(player);
         expect(file.setup.victory).toBe(true);
         expect(file.setup.entities[0]?.player).toBe(player);
         for (const goal of mission.goals) {
@@ -104,6 +104,32 @@ describe("campaigns (spec 48)", () => {
     progress.record(ukraine.missions[0] as never);
     expect(progress.won("ukraine")).toBe(2);
     expect(progress.won("russia")).toBe(0);
+  });
+
+  it("offers a campaign per army, each finished on its own (Zero Hour)", () => {
+    expect(CAMPAIGNS.map((c) => c.faction)).toEqual([
+      "ukraine",
+      "russia",
+      "usa",
+      "china",
+    ]);
+    const storage = memoryStorage();
+    const progress = createCampaignProgress(storage);
+    const usa = CAMPAIGNS[2];
+    if (usa === undefined) throw new Error("missing campaign");
+    expect(progress.completed("usa")).toBeNull();
+    progress.record(usa.missions[9] as never, "hard");
+    expect(progress.won("usa")).toBe(10);
+    expect(progress.completed("usa")).toBe("hard");
+    // An easier win never lowers the honour; other armies stay untouched.
+    progress.record(usa.missions[9] as never, "easy");
+    expect(progress.completed("usa")).toBe("hard");
+    expect(progress.completed("china")).toBeNull();
+    expect(progress.won("china")).toBe(0);
+    // Without an explicit level the briefing's stored choice is used.
+    storage.setItem("redline.campaign.difficulty", "brutal");
+    progress.record(usa.missions[9] as never);
+    expect(progress.completed("usa")).toBe("brutal");
   });
 
   it("a survive goal holds once its ticks passed since it became current", () => {

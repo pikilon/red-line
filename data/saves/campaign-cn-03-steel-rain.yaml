@@ -1,0 +1,38 @@
+# Spec 48: China 3: alternate history, rocket artillery breaks the port works.
+id: campaign-cn-03-steel-rain
+map: mariupol
+armies: [usa, china]
+victory: true
+debug: false
+starts: false
+credits: [4000, 5000]
+ai: [{ player: 0, personality: usa-balanced, active: true }]
+client:
+  controlled: 1
+  revealed: false
+  camera: { x: 46, y: 8, zoom: 1 }
+entities:
+  - { player: 1, type: cn-hq, origin: [50, 3], label: hq }
+  - { player: 1, type: cn-power-plant, origin: [54, 3] }
+  - { player: 1, type: cn-barracks, origin: [44, 2] }
+  - { player: 1, type: cn-vehicle-factory, origin: [44, 7] }
+  - { player: 1, type: cn-dozer, atCenti: [4900, 1300] }
+  - { player: 1, type: cn-type-99a, atCenti: [4000, 600] }
+  - { player: 1, type: cn-type-99a, atCenti: [4000, 900] }
+  - { player: 1, type: cn-rifle-squad, atCenti: [3800, 500] }
+  - { player: 1, type: cn-rifle-squad, atCenti: [3800, 600] }
+  - { player: 1, type: cn-rifle-squad, atCenti: [3800, 700] }
+  - { player: 1, type: cn-rifle-squad, atCenti: [3800, 800] }
+  - { player: 1, type: cn-rifle-squad, atCenti: [3800, 900] }
+  - { player: 1, type: cn-rifle-squad, atCenti: [3800, 1000] }
+  - { player: 0, type: us-hq, origin: [8, 3], label: command }
+  - { player: 0, type: us-vehicle-factory, origin: [14, 2], label: azovstal }
+  - { player: 0, type: us-power-plant, origin: [2, 6] }
+  - { player: 0, type: us-firebase, origin: [24, 4], label: bunker1 }
+  - { player: 0, type: us-firebase, origin: [24, 9], label: bunker2 }
+  - { player: 0, type: us-dozer, atCenti: [1300, 700] }
+  - { player: 0, type: us-ranger, atCenti: [1600, 600] }
+  - { player: 0, type: us-ranger, atCenti: [1600, 700] }
+  - { player: 0, type: us-ranger, atCenti: [1600, 800] }
+  - { player: 0, type: us-ranger, atCenti: [1600, 900] }
+  - { player: 0, type: us-javelin-team, atCenti: [1500, 1100] }

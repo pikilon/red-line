@@ -518,6 +518,126 @@
       "entities": 34
     },
     {
+      "id": "campaign-us-01-rzeszow",
+      "map": "hostomel",
+      "form": "setup",
+      "entities": 30
+    },
+    {
+      "id": "campaign-us-02-suwalki",
+      "map": "kharkiv",
+      "form": "setup",
+      "entities": 33
+    },
+    {
+      "id": "campaign-us-03-narva",
+      "map": "narva",
+      "form": "setup",
+      "entities": 21
+    },
+    {
+      "id": "campaign-us-04-kaliningrad",
+      "map": "first-line",
+      "form": "setup",
+      "entities": 34
+    },
+    {
+      "id": "campaign-us-05-grain-corridor",
+      "map": "moskva",
+      "form": "setup",
+      "entities": 17
+    },
+    {
+      "id": "campaign-us-06-balikatan",
+      "map": "snake-island",
+      "form": "setup",
+      "entities": 15
+    },
+    {
+      "id": "campaign-us-07-beachhead",
+      "map": "first-line",
+      "form": "setup",
+      "entities": 33
+    },
+    {
+      "id": "campaign-us-08-supply-line",
+      "map": "irpin",
+      "form": "setup",
+      "entities": 22
+    },
+    {
+      "id": "campaign-us-09-fuel",
+      "map": "first-line",
+      "form": "setup",
+      "entities": 23
+    },
+    {
+      "id": "campaign-us-10-taipei",
+      "map": "kyiv",
+      "form": "setup",
+      "entities": 14
+    },
+    {
+      "id": "campaign-cn-01-joint-sword",
+      "map": "hostomel",
+      "form": "setup",
+      "entities": 31
+    },
+    {
+      "id": "campaign-cn-02-second-thomas",
+      "map": "snake-island",
+      "form": "setup",
+      "entities": 21
+    },
+    {
+      "id": "campaign-cn-03-steel-rain",
+      "map": "mariupol",
+      "form": "setup",
+      "entities": 24
+    },
+    {
+      "id": "campaign-cn-04-street-by-street",
+      "map": "bakhmut",
+      "form": "setup",
+      "entities": 28
+    },
+    {
+      "id": "campaign-cn-05-counterstroke",
+      "map": "surovikin-line",
+      "form": "setup",
+      "entities": 30
+    },
+    {
+      "id": "campaign-cn-06-power-grid",
+      "map": "avdiivka",
+      "form": "setup",
+      "entities": 28
+    },
+    {
+      "id": "campaign-cn-07-tunnel",
+      "map": "kursk-pipe",
+      "form": "setup",
+      "entities": 32
+    },
+    {
+      "id": "campaign-cn-08-salvo",
+      "map": "oreshnik",
+      "form": "setup",
+      "entities": 21
+    },
+    {
+      "id": "campaign-cn-09-command",
+      "map": "kyiv",
+      "form": "setup",
+      "entities": 14
+    },
+    {
+      "id": "campaign-cn-10-last-ring",
+      "map": "narva",
+      "form": "setup",
+      "entities": 21
+    },
+    {
       "id": "veterancy",
       "map": "showcase",
       "form": "setup",

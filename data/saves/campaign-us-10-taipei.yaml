@@ -1,0 +1,28 @@
+# Spec 48: USA 10: alternate history, Taipei is liberated.
+id: campaign-us-10-taipei
+map: kyiv
+armies: [china, usa]
+victory: true
+debug: false
+starts: false
+credits: [15000, 12000]
+ai: [{ player: 0, personality: china-balanced, active: true }]
+client:
+  controlled: 1
+  revealed: false
+  camera: { x: 106, y: 44, zoom: 1 }
+entities:
+  - { player: 1, type: us-hq, origin: [112, 42], label: hq }
+  - { player: 1, type: us-dozer, atCenti: [10950, 4450] }
+  - { player: 1, type: us-abrams, atCenti: [10000, 3800] }
+  - { player: 1, type: us-abrams, atCenti: [10000, 4000] }
+  - { player: 1, type: us-abrams, atCenti: [10000, 4200] }
+  - { player: 1, type: us-abrams, atCenti: [10000, 4400] }
+  - { player: 1, type: us-paladin, atCenti: [10400, 3800] }
+  - { player: 1, type: us-paladin, atCenti: [10600, 4300] }
+  - { player: 0, type: cn-hq, origin: [12, 42], label: bankova }
+  - { player: 0, type: cn-dozer, atCenti: [1850, 4350] }
+  - { player: 0, type: cn-gattling-nest, origin: [19, 36], label: patriot }
+  - { player: 0, type: cn-type-99a, atCenti: [2700, 4000] }
+  - { player: 0, type: cn-type-99a, atCenti: [2600, 4200] }
+  - { player: 0, type: cn-type-99a, atCenti: [2600, 4400] }

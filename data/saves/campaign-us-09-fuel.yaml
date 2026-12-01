@@ -1,0 +1,37 @@
+# Spec 48: USA 9: alternate history, the invasion's fuel and depots burn.
+id: campaign-us-09-fuel
+map: first-line
+armies: [usa, china]
+victory: true
+debug: false
+starts: false
+credits: [9000, 8000]
+ai: [{ player: 1, personality: china-balanced, active: true }]
+client:
+  controlled: 0
+  revealed: false
+  camera: { x: 14, y: 60, zoom: 1 }
+entities:
+  - { player: 0, type: us-hq, origin: [10, 58], label: ua-hq }
+  - { player: 0, type: us-power-plant, origin: [5, 58] }
+  - { player: 0, type: us-supply-center, origin: [16, 56] }
+  - { player: 0, type: us-barracks, origin: [5, 63] }
+  - { player: 0, type: us-vehicle-factory, origin: [11, 64] }
+  - { player: 0, type: us-power-plant, origin: [5, 68] }
+  - { player: 0, type: us-dozer, atCenti: [1850, 6150] }
+  - { player: 0, type: us-stryker, atCenti: [2200, 6000] }
+  - { player: 0, type: us-firebase, origin: [20, 54] }
+  - { player: 1, type: cn-hq, origin: [114, 66], label: ru-hq }
+  - { player: 1, type: cn-power-plant, origin: [120, 67] }
+  - { player: 1, type: cn-supply-center, origin: [108, 69] }
+  - { player: 1, type: cn-barracks, origin: [120, 62] }
+  - { player: 1, type: cn-vehicle-factory, origin: [113, 60] }
+  - { player: 1, type: cn-gattling-nest, origin: [109, 74] }
+  - { player: 1, type: cn-dozer, atCenti: [10950, 6650] }
+  - { player: 1, type: cn-power-plant, origin: [100, 20], label: refinery1 }
+  - { player: 1, type: cn-power-plant, origin: [104, 104], label: refinery2 }
+  - { player: 1, type: cn-power-plant, origin: [122, 90], label: refinery3 }
+  - { player: 1, type: cn-supply-center, origin: [96, 40], label: warehouse1 }
+  - { player: 1, type: cn-supply-center, origin: [100, 84], label: warehouse2 }
+  - { player: 1, type: cn-zbl-09, atCenti: [10300, 2400] }
+  - { player: 1, type: cn-zbl-09, atCenti: [10800, 10200] }

@@ -1,0 +1,223 @@
+{
+  "format": "redline-save",
+  "version": 1,
+  "name": "campaign-cn-02-second-thomas",
+  "savedAt": "1970-01-01T00:00:00.000Z",
+  "tick": 0,
+  "match": {
+    "mapId": "snake-island",
+    "seed": "1",
+    "debug": false,
+    "speed": 1
+  },
+  "client": {
+    "controlled": 1,
+    "revealed": false,
+    "gore": true,
+    "generatedTextures": true,
+    "fpsPanel": false,
+    "camera": {
+      "x": 46,
+      "y": 30,
+      "zoom": 1
+    },
+    "cameraMemory": {},
+    "selected": []
+  },
+  "setup": {
+    "map": "snake-island",
+    "seed": "1",
+    "victory": true,
+    "debug": false,
+    "starts": false,
+    "credits": [
+      2000,
+      3000
+    ],
+    "ai": [
+      {
+        "player": 0,
+        "personality": "usa-balanced",
+        "active": true
+      }
+    ],
+    "entities": [
+      {
+        "player": 1,
+        "type": "cn-hq",
+        "origin": [
+          52,
+          28
+        ],
+        "label": "hq"
+      },
+      {
+        "player": 1,
+        "type": "cn-power-plant",
+        "origin": [
+          58,
+          28
+        ]
+      },
+      {
+        "player": 1,
+        "type": "cn-vehicle-factory",
+        "origin": [
+          52,
+          34
+        ]
+      },
+      {
+        "player": 1,
+        "type": "cn-dozer",
+        "atCenti": [
+          5100,
+          4000
+        ]
+      },
+      {
+        "player": 1,
+        "type": "cn-phl-03",
+        "atCenti": [
+          4900,
+          2600
+        ]
+      },
+      {
+        "player": 1,
+        "type": "cn-phl-03",
+        "atCenti": [
+          4900,
+          3000
+        ]
+      },
+      {
+        "player": 1,
+        "type": "cn-zbl-09",
+        "atCenti": [
+          4800,
+          2700
+        ]
+      },
+      {
+        "player": 1,
+        "type": "cn-zbl-09",
+        "atCenti": [
+          4800,
+          3100
+        ]
+      },
+      {
+        "player": 1,
+        "type": "cn-rifle-squad",
+        "atCenti": [
+          4700,
+          3000
+        ]
+      },
+      {
+        "player": 1,
+        "type": "cn-rifle-squad",
+        "atCenti": [
+          4700,
+          3100
+        ]
+      },
+      {
+        "player": 1,
+        "type": "cn-rifle-squad",
+        "atCenti": [
+          4700,
+          3200
+        ]
+      },
+      {
+        "player": 1,
+        "type": "cn-rifle-squad",
+        "atCenti": [
+          4700,
+          3300
+        ]
+      },
+      {
+        "player": 0,
+        "type": "us-hq",
+        "origin": [
+          8,
+          28
+        ],
+        "label": "zmiinyi"
+      },
+      {
+        "player": 0,
+        "type": "us-firebase",
+        "origin": [
+          16,
+          24
+        ],
+        "label": "guard1"
+      },
+      {
+        "player": 0,
+        "type": "us-firebase",
+        "origin": [
+          16,
+          34
+        ],
+        "label": "guard2"
+      },
+      {
+        "player": 0,
+        "type": "us-power-plant",
+        "origin": [
+          3,
+          28
+        ]
+      },
+      {
+        "player": 0,
+        "type": "us-dozer",
+        "atCenti": [
+          1350,
+          3300
+        ]
+      },
+      {
+        "player": 0,
+        "type": "us-ranger",
+        "atCenti": [
+          1400,
+          2700
+        ]
+      },
+      {
+        "player": 0,
+        "type": "us-ranger",
+        "atCenti": [
+          1400,
+          2900
+        ]
+      },
+      {
+        "player": 0,
+        "type": "us-ranger",
+        "atCenti": [
+          1400,
+          3100
+        ]
+      },
+      {
+        "player": 0,
+        "type": "us-ranger",
+        "atCenti": [
+          1400,
+          3300
+        ]
+      }
+    ],
+    "armies": [
+      "usa",
+      "china"
+    ]
+  }
+}

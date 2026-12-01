@@ -1,0 +1,35 @@
+# Spec 48: China 10: alternate history, the last ring of bases breaks.
+id: campaign-cn-10-last-ring
+map: narva
+armies: [usa, china]
+victory: true
+debug: false
+starts: false
+credits: [10000, 10000]
+ai: [{ player: 0, personality: usa-rush, active: true }]
+client:
+  controlled: 1
+  revealed: false
+  camera: { x: 50, y: 18, zoom: 1 }
+entities:
+  - { player: 1, type: cn-hq, origin: [57, 14], label: hq }
+  - { player: 1, type: cn-power-plant, origin: [57, 20] }
+  - { player: 1, type: cn-vehicle-factory, origin: [52, 8] }
+  - { player: 1, type: cn-barracks, origin: [57, 25] }
+  - { player: 1, type: cn-dozer, atCenti: [5500, 3000] }
+  - { player: 1, type: cn-type-99a, atCenti: [4400, 1200] }
+  - { player: 1, type: cn-type-99a, atCenti: [4400, 1600] }
+  - { player: 1, type: cn-type-99a, atCenti: [4400, 2000] }
+  - { player: 1, type: cn-rifle-squad, atCenti: [4200, 1300] }
+  - { player: 1, type: cn-rifle-squad, atCenti: [4200, 1600] }
+  - { player: 1, type: cn-rifle-squad, atCenti: [4200, 1900] }
+  - { player: 1, type: cn-rifle-squad, atCenti: [4200, 2200] }
+  - { player: 0, type: us-hq, origin: [4, 14], label: tallinn }
+  - { player: 0, type: us-power-plant, origin: [4, 20] }
+  - { player: 0, type: us-barracks, origin: [9, 14] }
+  - { player: 0, type: us-vehicle-factory, origin: [4, 25] }
+  - { player: 0, type: us-dozer, atCenti: [1000, 2000] }
+  - { player: 0, type: us-firebase, origin: [22, 10], label: bridgehead1 }
+  - { player: 0, type: us-firebase, origin: [23, 30], label: bridgehead2 }
+  - { player: 0, type: us-stryker, atCenti: [2000, 1400] }
+  - { player: 0, type: us-stryker, atCenti: [2000, 1800] }

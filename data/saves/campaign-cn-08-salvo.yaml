@@ -1,0 +1,35 @@
+# Spec 48: China 8: alternate history, the rocket salvo against the arms plant.
+id: campaign-cn-08-salvo
+map: oreshnik
+armies: [usa, china]
+victory: true
+debug: false
+starts: false
+credits: [6000, 9000]
+ai: [{ player: 0, personality: usa-balanced, active: true }]
+client:
+  controlled: 1
+  revealed: false
+  camera: { x: 106, y: 66, zoom: 1 }
+entities:
+  - { player: 1, type: cn-hq, origin: [114, 66], label: ru-hq }
+  - { player: 1, type: cn-power-plant, origin: [120, 67] }
+  - { player: 1, type: cn-supply-center, origin: [108, 69] }
+  - { player: 1, type: cn-barracks, origin: [120, 62] }
+  - { player: 1, type: cn-vehicle-factory, origin: [113, 60] }
+  - { player: 1, type: cn-gattling-nest, origin: [109, 74] }
+  - { player: 1, type: cn-vehicle-factory, origin: [104, 62] }
+  - { player: 1, type: cn-dozer, atCenti: [10950, 6650] }
+  - { player: 1, type: cn-zbl-09, atCenti: [10400, 7000] }
+  - { player: 0, type: us-hq, origin: [10, 58], label: ua-hq }
+  - { player: 0, type: us-power-plant, origin: [5, 58] }
+  - { player: 0, type: us-supply-center, origin: [16, 56] }
+  - { player: 0, type: us-barracks, origin: [5, 63] }
+  - { player: 0, type: us-vehicle-factory, origin: [11, 64] }
+  - { player: 0, type: us-dozer, atCenti: [1850, 6150] }
+  - { player: 0, type: us-vehicle-factory, origin: [30, 30], label: yuzhmash }
+  - { player: 0, type: us-power-plant, origin: [36, 30] }
+  - { player: 0, type: us-firebase, origin: [30, 36], label: patriot1 }
+  - { player: 0, type: us-firebase, origin: [36, 36], label: patriot2 }
+  - { player: 0, type: us-firebase, origin: [26, 34] }
+  - { player: 0, type: us-stryker, atCenti: [3400, 4000] }

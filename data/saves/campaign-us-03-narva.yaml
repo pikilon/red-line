@@ -1,0 +1,35 @@
+# Spec 48: USA 3: alternate history, US forces hold the Narva bridges for Estonia.
+id: campaign-us-03-narva
+map: narva
+armies: [usa, russia]
+victory: true
+debug: false
+starts: false
+credits: [8000, 10000]
+ai: [{ player: 1, personality: russia-rush, active: true }]
+client:
+  controlled: 0
+  revealed: false
+  camera: { x: 12, y: 24, zoom: 1 }
+entities:
+  - { player: 0, type: us-hq, origin: [4, 14], label: tallinn }
+  - { player: 1, type: ru-hq, origin: [57, 14], label: hq }
+  - { player: 1, type: ru-power-plant, origin: [57, 20] }
+  - { player: 1, type: ru-vehicle-factory, origin: [52, 8] }
+  - { player: 1, type: ru-barracks, origin: [57, 25] }
+  - { player: 1, type: ru-dozer, atCenti: [5500, 3000] }
+  - { player: 1, type: ru-t-72b3, atCenti: [4400, 1200] }
+  - { player: 1, type: ru-t-72b3, atCenti: [4400, 1600] }
+  - { player: 1, type: ru-t-72b3, atCenti: [4400, 2000] }
+  - { player: 1, type: ru-rifleman, atCenti: [4200, 1300] }
+  - { player: 1, type: ru-rifleman, atCenti: [4200, 1600] }
+  - { player: 1, type: ru-rifleman, atCenti: [4200, 1900] }
+  - { player: 1, type: ru-rifleman, atCenti: [4200, 2200] }
+  - { player: 0, type: us-power-plant, origin: [4, 20] }
+  - { player: 0, type: us-barracks, origin: [9, 14] }
+  - { player: 0, type: us-vehicle-factory, origin: [4, 25] }
+  - { player: 0, type: us-dozer, atCenti: [1000, 2000] }
+  - { player: 0, type: us-firebase, origin: [22, 10], label: bridgehead1 }
+  - { player: 0, type: us-firebase, origin: [23, 30], label: bridgehead2 }
+  - { player: 0, type: us-stryker, atCenti: [2000, 1400] }
+  - { player: 0, type: us-stryker, atCenti: [2000, 1800] }

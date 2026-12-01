@@ -1,0 +1,31 @@
+# Spec 48: USA 5: alternate history, the Black Sea grain corridor is reopened.
+id: campaign-us-05-grain-corridor
+map: moskva
+armies: [usa, russia]
+victory: true
+debug: false
+starts: false
+credits: [4000, 3000]
+ai: [{ player: 1, personality: russia-balanced, active: true }]
+client:
+  controlled: 0
+  revealed: false
+  camera: { x: 14, y: 30, zoom: 1 }
+entities:
+  - { player: 0, type: us-hq, origin: [8, 28], label: hq }
+  - { player: 0, type: us-power-plant, origin: [3, 28] }
+  - { player: 0, type: us-supply-center, origin: [8, 34] }
+  - { player: 0, type: us-power-plant, origin: [3, 34] }
+  - { player: 0, type: us-dozer, atCenti: [1350, 3300] }
+  - { player: 0, type: us-ranger, atCenti: [1600, 2600] }
+  - { player: 0, type: us-ranger, atCenti: [1600, 2700] }
+  - { player: 0, type: us-ranger, atCenti: [1600, 2800] }
+  - { player: 1, type: ru-hq, origin: [52, 28], label: moskva }
+  - { player: 1, type: ru-power-plant, origin: [58, 28] }
+  - { player: 1, type: ru-barracks, origin: [52, 34] }
+  - { player: 1, type: ru-dozer, atCenti: [5100, 3300] }
+  - { player: 1, type: ru-pantsir, atCenti: [4600, 2400], label: radar1 }
+  - { player: 1, type: ru-pantsir, atCenti: [4600, 3400], label: radar2 }
+  - { player: 1, type: ru-rifleman, atCenti: [4700, 2800] }
+  - { player: 1, type: ru-rifleman, atCenti: [4600, 2900] }
+  - { player: 1, type: ru-rifleman, atCenti: [4300, 3000] }
