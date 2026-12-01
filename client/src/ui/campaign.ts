@@ -16,7 +16,15 @@ export interface CampaignMission extends TutorialMission {
   briefing: MessageKey;
 }
 
-export type CampaignFaction = "ukraine" | "russia";
+export type CampaignFaction = "ukraine" | "russia" | "usa" | "china";
+
+/** Id prefix of each army's saves and i18n keys. */
+const PREFIX: Record<CampaignFaction, string> = {
+  ukraine: "ua",
+  russia: "ru",
+  usa: "us",
+  china: "cn",
+};
 
 export interface Campaign {
   faction: CampaignFaction;
@@ -92,7 +100,7 @@ function mission(
   slug: string,
   goals: (g: Goals) => TutorialGoal[],
 ): CampaignMission {
-  const p = faction === "ukraine" ? "ua" : "ru";
+  const p = PREFIX[faction];
   const nn = String(number).padStart(2, "0");
   const id = `campaign-${p}-${nn}-${slug}`;
   const k = `campaign.${p}.${nn}`;
@@ -114,6 +122,10 @@ const ua = (n: number, slug: string, goals: (g: Goals) => TutorialGoal[]) =>
   mission("ukraine", n, slug, goals);
 const ru = (n: number, slug: string, goals: (g: Goals) => TutorialGoal[]) =>
   mission("russia", n, slug, goals);
+const us = (n: number, slug: string, goals: (g: Goals) => TutorialGoal[]) =>
+  mission("usa", n, slug, goals);
+const cn = (n: number, slug: string, goals: (g: Goals) => TutorialGoal[]) =>
+  mission("china", n, slug, goals);
 
 /** Spec 48 §3: Ukraine's campaign, from Hostomel to the Kremlin bunker. */
 const UKRAINE: readonly CampaignMission[] = [
@@ -264,7 +276,149 @@ const RUSSIA: readonly CampaignMission[] = [
   ]),
 ];
 
-/** Both campaigns, in menu order (spec 48 §4). */
+/** Spec 48 §3: the USA's campaign, from Rzeszow to Taipei. */
+const USA: readonly CampaignMission[] = [
+  us(1, "rzeszow", (g) => [
+    g.survive(4, "goal.hold", "hint.hold"),
+    g.destroy(["lz", "lz-barracks"], "goal.raid", "hint.raid"),
+    g.victory(),
+  ]),
+  us(2, "suwalki", (g) => [
+    g.destroy(["balakliia"], "goal.north", "hint.north"),
+    g.destroy(["izium"], "goal.centre", "hint.centre"),
+    g.destroy(["kupiansk"], "goal.south", "hint.south"),
+    g.victory(),
+  ]),
+  us(3, "narva", (g) => [
+    g.survive(5, "goal.hold", "hint.hold"),
+    g.victory("hint.victory"),
+  ]),
+  us(4, "kaliningrad", (g) => [
+    g.destroy(["shield1", "shield2", "shield3"], "goal.shield", "hint.shield"),
+    g.destroy(["kremlin"], "goal.bastion", "hint.bastion"),
+    g.victory(),
+  ]),
+  us(5, "grain-corridor", (g) => [
+    g.own("us-paladin", 1, "hint.paladin"),
+    g.destroy(["radar1", "radar2"], "goal.radars", "hint.radars"),
+    g.destroy(["moskva"], "goal.battery", "hint.battery"),
+    g.victory(),
+  ]),
+  us(6, "balikatan", (g) => [
+    g.own("us-paladin", 2, "hint.paladin"),
+    g.destroy(["tor1", "tor2"], "goal.airDefense", "hint.airDefense"),
+    g.victory("hint.victory"),
+  ]),
+  us(7, "beachhead", (g) => [
+    g.destroy(["post1", "post2", "post3"], "goal.posts", "hint.posts"),
+    g.destroy(["sudzha", "sudzha-garrison"], "goal.port", "hint.port"),
+    g.survive(3, "goal.hold", "hint.hold"),
+  ]),
+  us(8, "supply-line", (g) => [
+    g.own("us-javelin-team", 2, "hint.javelin"),
+    g.destroy(
+      ["convoy1", "convoy2", "convoy3", "convoy4"],
+      "goal.convoy",
+      "hint.convoy",
+    ),
+    g.victory(),
+  ]),
+  us(9, "fuel", (g) => [
+    g.own("us-strike-battery", 1, "hint.battery"),
+    g.destroy(
+      ["refinery1", "refinery2", "refinery3"],
+      "goal.fuel",
+      "hint.fuel",
+    ),
+    g.destroy(["warehouse1", "warehouse2"], "goal.depots", "hint.depots"),
+    g.victory(),
+  ]),
+  us(10, "taipei", (g) => [
+    g.destroy(["patriot"], "goal.batteries", "hint.batteries"),
+    g.destroy(["bankova"], "goal.command", "hint.command"),
+    g.victory(),
+  ]),
+];
+
+/** Spec 48 §3: China's campaign, from Joint Sword to the last ring. */
+const CHINA: readonly CampaignMission[] = [
+  cn(1, "joint-sword", (g) => [
+    g.destroy(["tower1", "tower2", "hangar"], "goal.airfield", "hint.airfield"),
+    g.survive(3, "goal.hold", "hint.hold"),
+    g.victory(),
+  ]),
+  cn(2, "second-thomas", (g) => [
+    g.destroy(["guard1", "guard2"], "goal.guards", "hint.guards"),
+    g.destroy(["zmiinyi"], "goal.post", "hint.post"),
+    g.victory(),
+  ]),
+  cn(3, "steel-rain", (g) => [
+    g.own("cn-phl-03", 1, "hint.phl"),
+    g.destroy(["bunker1", "bunker2"], "goal.bunkers", "hint.bunkers"),
+    g.destroy(["azovstal", "command"], "goal.port", "hint.port"),
+    g.victory(),
+  ]),
+  cn(4, "street-by-street", (g) => [
+    g.own("cn-rifle-squad", 12, "hint.squads"),
+    g.destroy(
+      ["strongpoint1", "strongpoint2", "strongpoint3"],
+      "goal.strongpoints",
+      "hint.strongpoints",
+    ),
+    g.destroy(["artemivsk"], "goal.barracks", "hint.barracks"),
+    g.victory(),
+  ]),
+  cn(5, "counterstroke", (g) => [
+    g.survive(5, "goal.hold", "hint.hold"),
+    g.destroy(
+      [
+        "leopard1",
+        "leopard2",
+        "leopard3",
+        "leopard4",
+        "bradley1",
+        "bradley2",
+        "bradley3",
+        "bradley4",
+      ],
+      "goal.spearhead",
+      "hint.spearhead",
+    ),
+  ]),
+  cn(6, "power-grid", (g) => [
+    g.own("cn-phl-03", 2, "hint.phl"),
+    g.destroy(["koksokhim"], "goal.plant", "hint.plant"),
+    g.destroy(["zenit"], "goal.firebase", "hint.firebase"),
+    g.victory(),
+  ]),
+  cn(7, "tunnel", (g) => [
+    g.destroy(["trench1", "trench2"], "goal.exits", "hint.exits"),
+    g.destroy(["sudzha"], "goal.hq", "hint.hq"),
+    g.survive(2, "goal.hold", "hint.hold"),
+  ]),
+  cn(8, "salvo", (g) => [
+    g.own("cn-rocket-salvo-park", 1, "hint.salvo"),
+    g.destroy(["patriot1", "patriot2"], "goal.batteries", "hint.batteries"),
+    g.destroy(["yuzhmash"], "goal.plant", "hint.plant"),
+    g.victory(),
+  ]),
+  cn(9, "command", (g) => [
+    g.destroy(["patriot"], "goal.battery", "hint.battery"),
+    g.destroy(["bankova"], "goal.command", "hint.command"),
+    g.victory(),
+  ]),
+  cn(10, "last-ring", (g) => [
+    g.destroy(
+      ["bridgehead1", "bridgehead2"],
+      "goal.bridgeheads",
+      "hint.bridgeheads",
+    ),
+    g.destroy(["tallinn"], "goal.hq", "hint.hq"),
+    g.victory(),
+  ]),
+];
+
+/** Every campaign, in menu order (spec 48 §4). */
 export const CAMPAIGNS: readonly Campaign[] = [
   {
     faction: "ukraine",
@@ -277,6 +431,18 @@ export const CAMPAIGNS: readonly Campaign[] = [
     aim: "campaign.ru.aim",
     missions: RUSSIA,
     ending: "campaign.ru.ending",
+  },
+  {
+    faction: "usa",
+    aim: "campaign.us.aim",
+    missions: USA,
+    ending: "campaign.us.ending",
+  },
+  {
+    faction: "china",
+    aim: "campaign.cn.aim",
+    missions: CHINA,
+    ending: "campaign.cn.ending",
   },
 ];
 
@@ -312,11 +478,17 @@ export function campaignUrl(target: CampaignMission | CampaignFaction): string {
 export const STORAGE_KEY = "redline.campaign";
 
 /** Missions won per campaign; missions are played in order, so mission n
- *  is open once n - 1 are won (spec 48 §4). Kept in the browser. */
+ *  is open once n - 1 are won (spec 48 §4). Kept in the browser. Like Zero
+ *  Hour's campaign honours, finishing a campaign also keeps the hardest
+ *  difficulty it was finished on. */
 export interface CampaignProgress {
   won(faction: CampaignFaction): number;
-  record(mission: CampaignMission): void;
+  /** Hardest difficulty the campaign was finished on, or null. */
+  completed(faction: CampaignFaction): CampaignDifficulty | null;
+  record(mission: CampaignMission, difficulty?: CampaignDifficulty): void;
 }
+
+const HONORS_KEY = "redline.campaign.honors";
 
 export function createCampaignProgress(
   storage: Pick<Storage, "getItem" | "setItem"> | null = safeStorage(),
@@ -330,17 +502,38 @@ export function createCampaignProgress(
       return {};
     }
   };
+  const readHonors = (): Partial<Record<CampaignFaction, unknown>> => {
+    try {
+      const raw = storage?.getItem(HONORS_KEY);
+      const parsed: unknown = raw ? JSON.parse(raw) : {};
+      return typeof parsed === "object" && parsed !== null ? parsed : {};
+    } catch {
+      return {};
+    }
+  };
+  const rank = (level: unknown): number =>
+    CAMPAIGN_DIFFICULTIES.findIndex((d) => d === level);
   return {
+    completed: (faction) => {
+      const level = readHonors()[faction];
+      return CAMPAIGN_DIFFICULTIES.find((d) => d === level) ?? null;
+    },
     won: (faction) => {
       const value = read()[faction];
       return typeof value === "number" && value > 0 ? Math.floor(value) : 0;
     },
-    record: (mission) => {
+    record: (mission, difficulty = readCampaignDifficulty(storage)) => {
       const state = read();
       const faction = mission.faction as CampaignFaction;
       state[faction] = Math.max(state[faction] ?? 0, mission.number);
+      const last = campaignOf(faction).missions.length;
+      const honors = readHonors();
+      const finished =
+        mission.number === last && rank(difficulty) > rank(honors[faction]);
+      if (finished) honors[faction] = difficulty;
       try {
         storage?.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (finished) storage?.setItem(HONORS_KEY, JSON.stringify(honors));
       } catch {
         // Private mode: progress lasts for this page only.
       }

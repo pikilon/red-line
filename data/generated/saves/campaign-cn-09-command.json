@@ -1,0 +1,166 @@
+{
+  "format": "redline-save",
+  "version": 1,
+  "name": "campaign-cn-09-command",
+  "savedAt": "1970-01-01T00:00:00.000Z",
+  "tick": 0,
+  "match": {
+    "mapId": "kyiv",
+    "seed": "1",
+    "debug": false,
+    "speed": 1
+  },
+  "client": {
+    "controlled": 1,
+    "revealed": false,
+    "gore": true,
+    "generatedTextures": true,
+    "fpsPanel": false,
+    "camera": {
+      "x": 106,
+      "y": 44,
+      "zoom": 1
+    },
+    "cameraMemory": {},
+    "selected": []
+  },
+  "setup": {
+    "map": "kyiv",
+    "seed": "1",
+    "victory": true,
+    "debug": false,
+    "starts": false,
+    "credits": [
+      15000,
+      12000
+    ],
+    "ai": [
+      {
+        "player": 0,
+        "personality": "usa-balanced",
+        "active": true
+      }
+    ],
+    "entities": [
+      {
+        "player": 1,
+        "type": "cn-hq",
+        "origin": [
+          112,
+          42
+        ],
+        "label": "hq"
+      },
+      {
+        "player": 1,
+        "type": "cn-dozer",
+        "atCenti": [
+          10950,
+          4450
+        ]
+      },
+      {
+        "player": 1,
+        "type": "cn-type-99a",
+        "atCenti": [
+          10000,
+          3800
+        ]
+      },
+      {
+        "player": 1,
+        "type": "cn-type-99a",
+        "atCenti": [
+          10000,
+          4000
+        ]
+      },
+      {
+        "player": 1,
+        "type": "cn-type-99a",
+        "atCenti": [
+          10000,
+          4200
+        ]
+      },
+      {
+        "player": 1,
+        "type": "cn-type-99a",
+        "atCenti": [
+          10000,
+          4400
+        ]
+      },
+      {
+        "player": 1,
+        "type": "cn-phl-03",
+        "atCenti": [
+          10400,
+          3800
+        ]
+      },
+      {
+        "player": 1,
+        "type": "cn-phl-03",
+        "atCenti": [
+          10600,
+          4300
+        ]
+      },
+      {
+        "player": 0,
+        "type": "us-hq",
+        "origin": [
+          12,
+          42
+        ],
+        "label": "bankova"
+      },
+      {
+        "player": 0,
+        "type": "us-dozer",
+        "atCenti": [
+          1850,
+          4350
+        ]
+      },
+      {
+        "player": 0,
+        "type": "us-firebase",
+        "origin": [
+          19,
+          36
+        ],
+        "label": "patriot"
+      },
+      {
+        "player": 0,
+        "type": "us-abrams",
+        "atCenti": [
+          2700,
+          4000
+        ]
+      },
+      {
+        "player": 0,
+        "type": "us-abrams",
+        "atCenti": [
+          2600,
+          4200
+        ]
+      },
+      {
+        "player": 0,
+        "type": "us-abrams",
+        "atCenti": [
+          2600,
+          4400
+        ]
+      }
+    ],
+    "armies": [
+      "usa",
+      "china"
+    ]
+  }
+}

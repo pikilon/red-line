@@ -13,6 +13,7 @@ import {
   CAMPAIGNS,
   type Campaign,
   type CampaignDifficulty,
+  type CampaignFaction,
   type CampaignMission,
   type CampaignProgress,
   findCampaignMission,
@@ -140,24 +141,22 @@ export function createMainMenu(
     panel.hidden = false;
     briefing.hidden = true;
   };
-  const briefing = createBriefing(element, () => {
-    fillCampaigns(campaigns, actions, openBriefing);
+  /** Army whose missions the campaign page lists; null lists the armies. */
+  let army: CampaignFaction | null = null;
+  const showCampaigns = (next: CampaignFaction | null = army): void => {
+    army = next;
+    fillCampaigns(campaigns, actions, openBriefing, army, showCampaigns);
     show(campaigns);
-  });
+  };
+  const briefing = createBriefing(element, () => showCampaigns());
   /** Spec 48 §4: the movie, briefing and objectives of `mission`. */
   function openBriefing(mission: CampaignMission): void {
+    army = mission.faction as CampaignFaction;
     panel.hidden = true;
     briefing.mission(mission, () => actions.campaign(mission));
   }
   const buttons: [string, MessageKey, () => void][] = [
-    [
-      "main-menu-campaign",
-      "mainMenu.campaign",
-      () => {
-        fillCampaigns(campaigns, actions, openBriefing);
-        show(campaigns);
-      },
-    ],
+    ["main-menu-campaign", "mainMenu.campaign", () => showCampaigns(null)],
     ["main-menu-skirmish", "mainMenu.skirmish", () => show(skirmish)],
     // Spec 51 §2: opens the lobby, which creates a room and its invite link.
     [
@@ -277,50 +276,80 @@ export function createMainMenu(
   return element;
 }
 
-/** `#main-menu-campaigns`: one group per army, its aim and its missions in
- *  order; a mission opens once the one before it is won (spec 48 §4). */
+/** `#main-menu-campaigns`: like Zero Hour's main menu, one button per army
+ *  (every campaign is open from the start and independent), showing its
+ *  progress or the hardest difficulty it was finished on; an army opens its
+ *  aim and missions in order, where a mission opens once the one before it is
+ *  won (spec 48 §4). */
 function fillCampaigns(
   page: HTMLElement,
   actions: MainMenuActions,
   open: (mission: CampaignMission) => void,
+  army: CampaignFaction | null,
+  choose: (army: CampaignFaction | null) => void,
 ): void {
   page.replaceChildren();
   page.id = "main-menu-campaigns";
-  for (const campaign of CAMPAIGNS) {
-    const heading = document.createElement("h2");
-    heading.textContent = t(`faction.${campaign.faction}` as MessageKey);
-    const aim = document.createElement("p");
-    aim.className = "main-menu-aim";
-    aim.textContent = t(campaign.aim);
-    page.append(heading, aim);
-    const won = actions.progress.won(campaign.faction);
-    for (const mission of campaign.missions) {
-      const locked = mission.number > won + 1;
-      const mark = mission.number <= won ? "✓ " : locked ? "🔒 " : "";
-      const button = menuButton(
-        `main-menu-${mission.id}`,
-        `${mark}${mission.number}. ${t(mission.title)}`,
-        () => open(mission),
-      );
-      if (locked) {
-        (button as HTMLButtonElement).disabled = true;
-        button.title = t("campaign.locked");
-      }
-      page.appendChild(button);
-    }
-    if (won >= campaign.missions.length) {
+  const campaign = CAMPAIGNS.find((c) => c.faction === army);
+  if (campaign === undefined) {
+    for (const each of CAMPAIGNS) {
+      const name = t(`faction.${each.faction}` as MessageKey);
+      const won = actions.progress.won(each.faction);
+      const honor = actions.progress.completed(each.faction);
+      const label =
+        honor !== null
+          ? `✓ ${t("campaign.armyCompleted", { army: name, difficulty: t(`campaign.level.${honor}` as MessageKey) })}`
+          : t("campaign.armyProgress", {
+              army: name,
+              won,
+              total: each.missions.length,
+            });
       page.appendChild(
-        menuButton(
-          `main-menu-${campaign.faction}-ending`,
-          t("campaign.epilogue"),
-          () => window.location.assign(`?campaign=${campaign.faction}-ending`),
+        menuButton(`main-menu-campaign-${each.faction}`, label, () =>
+          choose(each.faction),
         ),
       );
     }
+    page.appendChild(
+      menuButton("main-menu-campaign-back", t("mainMenu.back"), () =>
+        window.location.assign(window.location.pathname),
+      ),
+    );
+    return;
+  }
+  const heading = document.createElement("h2");
+  heading.textContent = t(`faction.${campaign.faction}` as MessageKey);
+  const aim = document.createElement("p");
+  aim.className = "main-menu-aim";
+  aim.textContent = t(campaign.aim);
+  page.append(heading, aim);
+  const won = actions.progress.won(campaign.faction);
+  for (const mission of campaign.missions) {
+    const locked = mission.number > won + 1;
+    const mark = mission.number <= won ? "✓ " : locked ? "🔒 " : "";
+    const button = menuButton(
+      `main-menu-${mission.id}`,
+      `${mark}${mission.number}. ${t(mission.title)}`,
+      () => open(mission),
+    );
+    if (locked) {
+      (button as HTMLButtonElement).disabled = true;
+      button.title = t("campaign.locked");
+    }
+    page.appendChild(button);
+  }
+  if (won >= campaign.missions.length) {
+    page.appendChild(
+      menuButton(
+        `main-menu-${campaign.faction}-ending`,
+        t("campaign.epilogue"),
+        () => window.location.assign(`?campaign=${campaign.faction}-ending`),
+      ),
+    );
   }
   page.appendChild(
-    menuButton("main-menu-campaign-back", t("mainMenu.back"), () =>
-      window.location.assign(window.location.pathname),
+    menuButton("main-menu-campaign-armies", t("mainMenu.back"), () =>
+      choose(null),
     ),
   );
 }

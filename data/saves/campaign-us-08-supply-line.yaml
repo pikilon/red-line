@@ -1,0 +1,36 @@
+# Spec 48: USA 8: alternate history, the supply column across the river is cut.
+id: campaign-us-08-supply-line
+map: irpin
+armies: [usa, china]
+victory: true
+debug: false
+starts: false
+credits: [3000, 4000]
+ai: [{ player: 1, personality: china-balanced, active: true }]
+client:
+  controlled: 0
+  revealed: false
+  camera: { x: 12, y: 18, zoom: 1 }
+entities:
+  - { player: 0, type: us-hq, origin: [4, 14], label: hq }
+  - { player: 0, type: us-power-plant, origin: [4, 20] }
+  - { player: 0, type: us-barracks, origin: [9, 14] }
+  - { player: 0, type: us-supply-center, origin: [4, 25] }
+  - { player: 0, type: us-dozer, atCenti: [1000, 2000] }
+  - { player: 0, type: us-ranger, atCenti: [2000, 1200] }
+  - { player: 0, type: us-ranger, atCenti: [2000, 1300] }
+  - { player: 0, type: us-ranger, atCenti: [2000, 1400] }
+  - { player: 0, type: us-ranger, atCenti: [2000, 1500] }
+  - { player: 0, type: us-javelin-team, atCenti: [2000, 1800] }
+  - { player: 0, type: us-javelin-team, atCenti: [2000, 1900] }
+  - { player: 1, type: cn-hq, origin: [57, 14] }
+  - { player: 1, type: cn-power-plant, origin: [57, 20] }
+  - { player: 1, type: cn-barracks, origin: [52, 8] }
+  - { player: 1, type: cn-dozer, atCenti: [5500, 2600] }
+  - { player: 1, type: cn-supply-truck, atCenti: [4000, 3000], label: convoy1 }
+  - { player: 1, type: cn-supply-truck, atCenti: [4200, 3000], label: convoy2 }
+  - { player: 1, type: cn-supply-truck, atCenti: [4400, 3000], label: convoy3 }
+  - { player: 1, type: cn-supply-truck, atCenti: [4700, 3000], label: convoy4 }
+  - { player: 1, type: cn-zbl-09, atCenti: [4000, 3300] }
+  - { player: 1, type: cn-zbl-09, atCenti: [4300, 3300] }
+  - { player: 1, type: cn-type-99a, atCenti: [5000, 3000] }

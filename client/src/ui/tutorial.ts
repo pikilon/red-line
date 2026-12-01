@@ -44,7 +44,7 @@ const REORDER_TICKS = 450;
 export interface TutorialMission {
   /** The example save the mission starts from (`?load=<id>`, spec 19). */
   id: string;
-  faction: "ukraine" | "russia";
+  faction: "ukraine" | "russia" | "usa" | "china";
   title: MessageKey;
   goals: readonly TutorialGoal[];
   wave?: TutorialWave;

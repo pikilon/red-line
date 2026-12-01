@@ -55,14 +55,45 @@ save indices from the generated save, and a test checks each one is an enemy.
 | 9 | The Long Arm: missile site, three refineries, two warehouses, victory | Refinery strikes 2024–25; Wildberries warehouses, Jul–Aug 2026 | Bankova: the Patriot, the presidential office, victory | alternate history |
 | 10 | The Bunker: three Pantsirs, Putin's bunker, victory | fiction | Narva: two bridgeheads, coalition HQ, victory | alternate history |
 
+The USA and China (specs 54, 56) have ten missions each too (owner request
+2026-12-01), saves `campaign-<us|cn>-<nn>-<slug>`. The USA's aim is to hold
+NATO's eastern flank against Russia (1-5), then the western Pacific against
+China (6-10); China's is to break the American ring in the Pacific (every
+mission against the USA). Both are alternate history after their first real
+anchor, and every briefing says so.
+
+| # | USA | Map | China | Map |
+| --- | --- | --- | --- | --- |
+| 1 | Rzeszów: hold 4:00, the raiders' landing zone, victory | hostomel | Joint Sword: two radar towers and the hangar, hold 3:00, victory | hostomel |
+| 2 | The Suwałki Gap: three crossing posts, victory | kharkiv | Second Thomas Shoal: two guard posts, the garrison HQ, victory | snake-island |
+| 3 | The Narva Bridges: hold 5:00, victory | narva | Steel Rain: a PHL-03, two bunkers, the port works and command post, victory | mariupol |
+| 4 | The Bastion: three air-defence sites, the command post, victory | first-line | Street by Street: 12 rifle squads, three strongpoints, the barracks, victory | bakhmut |
+| 5 | The Grain Corridor: a Paladin, two radars, the coastal battery, victory | moskva | The Counterstroke: hold 5:00, 4 Abrams and 4 Strykers | surovikin-line |
+| 6 | Balikatan: 2 Paladins, two air-defence vehicles, victory | snake-island | Dark Grid: 2 PHL-03, the power plant, the fire base, victory | avdiivka |
+| 7 | The Beachhead: three outposts, the landing port and garrison, hold 3:00 | first-line | The Tunnel: two exit positions, the town HQ, hold 2:00 | kursk-pipe |
+| 8 | Cut the Column: 2 Javelin teams, 4 supply trucks, victory | irpin | Salvo: a rocket salvo park, two air-defence positions, the arms plant, victory | oreshnik |
+| 9 | Empty Tanks: a strike battery, three fuel farms, two depots, victory | first-line | The Command: the air-defence position, the allied command, victory | kyiv |
+| 10 | Taipei: the air-defence position, the invasion command, victory | kyiv | The Last Ring: two bridgehead defences, the American HQ, victory | narva |
+
+Each of these saves takes the cells of the Ukrainian or Russian mission on the
+same map and converts each side to its army (`armies`, spec 53): same
+buildings, and units by role (rifleman, anti-tank team, scout, IFV, tank,
+artillery, defence); aircraft without a stand-in are dropped. Enemy Russian
+pieces with no USA or China equivalent (Pantsir, airfield) stay Russian.
+
 Texts (title, date, movie, briefing, objectives, hints, epilogue) are i18n
-keys `campaign.<ua|ru>.<nn>.*` in `client/src/i18n/en.json`.
+keys `campaign.<ua|ru|us|cn>.<nn>.*` in `client/src/i18n/en.json`.
 
 ## 4. Interface and flow
 
-* `#main-menu-campaign` opens `#main-menu-campaigns`: per army its aim and
-  its ten missions. Won missions show ✓, the next one is open, later ones are
-  disabled with 🔒. After the tenth, an **Epilogue** button appears.
+* `#main-menu-campaign` opens `#main-menu-campaigns`, which first lists one
+  button per army (`#main-menu-campaign-<army>`), like Zero Hour's USA / China
+  / GLA buttons (generals-precedent: `MainMenu.cpp:1584-1660`): every campaign
+  is open from the start and independent of the others. Each button shows
+  the missions won (`3/10`), or ✓ *campaign complete (Hard)* once its last
+  mission was won. An army opens its aim and its ten missions; won missions
+  show ✓, the next one is open, later ones are disabled with 🔒. After the
+  tenth, an **Epilogue** button appears. **Back** returns to the army list.
 * A mission opens `#campaign-briefing`: army, *Mission N: title*, date and
   place, **Cinematic** (the movie description), **Briefing**, **Objectives**
   and **Start mission** / **Back**. Start opens `?load=<mission id>`.
@@ -74,10 +105,15 @@ keys `campaign.<ua|ru>.<nn>.*` in `client/src/i18n/en.json`.
   screen (spec 57) says **Mission failed.** with **Retry** (reloads the mission) and **Main
   menu**.
 * `?campaign=<mission id>` opens the main menu with that briefing, if the
-  mission is open; `?campaign=<ukraine|russia>-ending` opens the epilogue once
+  mission is open; `?campaign=<ukraine|russia|usa|china>-ending` opens the epilogue once
   that campaign is won. Any other `?campaign` value shows the main menu.
 * Progress (`redline.campaign` in `localStorage`: missions won per army) is
-  per browser; it never goes back.
+  per browser; it never goes back. Winning an army's last mission also keeps
+  the hardest difficulty it was won on (`redline.campaign.honors`), as Zero
+  Hour keeps `USACampaign_<difficulty>` in its battle honours
+  (`ScoreScreen.cpp:813-847`, `SkirmishBattleHonors.cpp:214-227`); it is
+  shown on the army button and never lowers. Like the original, it gates
+  nothing.
 
 ## 5. Assumptions
 
