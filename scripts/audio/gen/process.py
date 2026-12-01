@@ -51,7 +51,16 @@ for ev, e in inventory().items():
         elif k == "music":
             chain, br, ch = (loop_chain(src, 4) if e.get("loop") else "") + "loudnorm=I=-16:TP=-1.5,", "96k", 2
         elif k == "sfx" and e.get("loop"):  # positional loops: seamless, never capped
-            chain, br, ch = "afftdn=nf=-35," + loop_chain(src, 2) + "loudnorm=I=-20:TP=-3,", "64k", 1
+            # Generators pad the end with silence, which would land inside the loop: trim first.
+            trimmed = RAW / "_trim" / (src.stem + ".wav")
+            trimmed.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", TRIM.rstrip(","), str(trimmed)],
+                           check=True)
+            src = trimmed
+            # Generators let a held note swell; a slow compressor flattens the level (spec 25 §4.5).
+            chain, br, ch =("afftdn=nf=-35," + loop_chain(src, 2) +
+                             "acompressor=threshold=-30dB:ratio=6:attack=200:release=800:makeup=6,"
+                             "loudnorm=I=-20:TP=-3,"), "64k", 1
         elif k == "ambient":
             chain, br, ch = loop_chain(src, 2) + "loudnorm=I=-24:TP=-3,", "96k", 2
         else:
